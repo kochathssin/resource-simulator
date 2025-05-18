@@ -1,0 +1,36 @@
+{
+  "workflows": {
+    "tasks": [
+      {
+        "name": "Simulation A",
+        "memory": 50000000,
+        "inputFiles": [
+          "input1.txt"
+        ],
+        "outputFiles": [
+          "output1.txt"
+        ]
+      },
+      {
+        "name": "Simulation B",
+        "memory": 100000000,
+        "inputFiles": [
+          "input2.txt"
+        ],
+        "outputFiles": [
+          "output2.txt"
+        ]
+      },
+      {
+        "name": "Simulation C",
+        "memory": 200000000,
+        "inputFiles": [
+          "input3.txt"
+        ],
+        "outputFiles": [
+          "output3.txt"
+        ]
+      }
+    ]
+  }
+}
