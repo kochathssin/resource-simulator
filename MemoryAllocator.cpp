@@ -11,47 +11,88 @@
 #include <cstring>
 
 
-    MemoryAllocator::MemoryAllocator(std::string name,size_t mem_size ,std::string inputFile, std::string outputFile)
-        : name(name), memoryInbytes(mem_size) ,inputFile(inputFile), outputFile(outputFile) {}
+    MemoryAllocator::MemoryAllocator(): currentTotalSize(0) {}
+    MemoryAllocator::~MemoryAllocator() {
+        cleanup();
+    }
 
-    void MemoryAllocator::excute() {
-        std::cout << "Executing memory allocator for: " << name << " Allocating "<< memoryInbytes/ (1024*1024) << " MB" << std::endl;
+void MemoryAllocator::excuteAllocation(size_t targetSize) {
+        if (targetSize > currentTotalSize) {
+            expandMemoryBlocks(targetSize);
+        } else if (targetSize < currentTotalSize) {
+            freeMemoryBlocks(targetSize);
+        }
+    }
+
+void MemoryAllocator::waitForTime(int duration) {
         auto start = std::chrono::high_resolution_clock::now();
-
-        char* heapmemory = (char*)malloc(memoryInbytes);
-        if (!heapmemory) {
-            std::cerr << "Memory allocation failed" << std::endl;
-            exit(1);
+        while (std::chrono::high_resolution_clock::now() <= start + std::chrono::seconds(duration)) {
+            // Wait loop
         }
+    }
 
-        memset(heapmemory, 131071,memoryInbytes);
+void MemoryAllocator::logMemoryOperation(const std::string& taskName, size_t memorySize) const {
+        std::cout << "Executing memory allocator for: " << taskName
+                  << " Allocating " << memorySize / (1024 * 1024) << " MB" << std::endl;
+    }
 
-        auto mid = std::chrono::high_resolution_clock::now();
-        std::chrono::duration<double> diff = mid - start;
-        std::cout << "Completed RAM allocating in "<< diff.count() << " seconds.\n";
+void MemoryAllocator::writeToFile(std::ofstream& file, size_t memorySize, int time) const {
+        file << std::to_string(memorySize) + "," + std::to_string(time) << std::endl;
+    }
 
-        std::cout << "Strating I/O Simulation...\n";
-        std::ifstream inFile(inputFile, std::ios::binary);
-        std::ofstream outFile(outputFile, std::ios::binary);
-        if (!inFile || !outFile) {
-            free(heapmemory);
-            std::cerr << "File open failed!" << std::endl;
-            exit(2);
+void MemoryAllocator::cleanup() {
+        for (char* block : memoryBlocks) {
+            delete[] block;
         }
+        memoryBlocks.clear();
+        blockSizes.clear();
+        currentTotalSize = 0;
+    }
 
-        if (inFile && outFile) {
-            std::string content;
-            while (std::getline(inFile, content)) {
-                outFile << content << "\n";
-            }
+size_t MemoryAllocator::getCurrentTotalSize() const {
+        return currentTotalSize;
+    };
+void MemoryAllocator::expandMemoryBlocks(size_t targetSize) {
+    size_t additionalMemory = targetSize - currentTotalSize;
+    try {
+        char* newBlock = new char[additionalMemory];
+        memset(newBlock, 0, additionalMemory);
+        memoryBlocks.push_back(newBlock);
+        blockSizes.push_back(additionalMemory);
+        currentTotalSize += additionalMemory;
+    } catch (const std::exception& e) {
+        std::cerr << "Exception: " << e.what() << std::endl;
+    }
+}
+
+void MemoryAllocator::freeMemoryBlocks(size_t targetSize) {
+    size_t memoryToFree = currentTotalSize - targetSize;
+    std::cout << memoryToFree / (1024 * 1024) << " MB" << std::endl;
+
+    while (memoryToFree > 0 && !memoryBlocks.empty()) {
+        size_t lastBlockSize = blockSizes.back();
+
+        if (lastBlockSize <= memoryToFree) {
+            // Remove entire block
+            delete[] memoryBlocks.back();
+            memoryBlocks.pop_back();
+            blockSizes.pop_back();
+            currentTotalSize -= lastBlockSize;
+            memoryToFree -= lastBlockSize;
+        } else {
+            // Resize the last block
+            size_t newBlockSize = lastBlockSize - memoryToFree;
+            delete[] memoryBlocks.back();
+            memoryBlocks.pop_back();
+            blockSizes.pop_back();
+            currentTotalSize -= lastBlockSize;
+
+            char* newBlock = new char[newBlockSize];
+            memset(newBlock, 0, newBlockSize);
+            memoryBlocks.push_back(newBlock);
+            blockSizes.push_back(newBlockSize);
+            currentTotalSize += newBlockSize;
+            memoryToFree = 0;
         }
-
-        free(heapmemory);
-        inFile.close();
-        outFile.close();
-
-        auto end = std::chrono::high_resolution_clock::now();
-        std::chrono::duration<double> diff2 = end - mid;
-        std::cout << "Completed File I/O in "<< diff2.count() << " seconds.\n";
-
-};
+    }
+}

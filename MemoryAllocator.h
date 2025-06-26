@@ -6,16 +6,25 @@
 #define MEMORYALLOCATOR_H
 
 #include <string>
+#include <vector>
 
 class MemoryAllocator {
-public:
-    std::string name;
-    size_t memoryInbytes;
-    std::string inputFile;
-    std::string outputFile;
 
-    MemoryAllocator(std::string name,size_t mem_size ,std::string inputFile, std::string outputFile);
-    //~MemoryAllocator();
-    void excute();
+private:
+    std::vector<char*> memoryBlocks;
+    std::vector<size_t> blockSizes;
+    size_t currentTotalSize;
+    void expandMemoryBlocks(size_t targetSize);
+    void freeMemoryBlocks(size_t targetSize);
+
+public:
+    MemoryAllocator();
+    ~MemoryAllocator();
+    void excuteAllocation(size_t targetSize);
+    void waitForTime(int duration);
+    void logMemoryOperation(const std::string& taskname, size_t memorySize) const;
+    void writeToFile(std::ofstream& file, size_t memorySize, int time) const;
+    void cleanup();
+    size_t getCurrentTotalSize() const;
 };
 #endif //MEMORYALLOCATOR_H

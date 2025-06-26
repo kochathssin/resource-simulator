@@ -3,32 +3,259 @@
     "tasks": [
       {
         "name": "Simulation A",
-        "memory": 50000000,
+        "memory": [
+          {
+            "time": 4,
+            "size": 10000000000
+          },
+          {
+            "time": 7,
+            "size": 5500000099
+          },
+          {
+            "time": 4,
+            "size": 4000000000
+          },
+          {
+            "time": 4,
+            "size": 500000000
+          },
+          {
+            "time": 4,
+            "size": 3500000099
+          },
+          {
+            "time": 4,
+            "size": 2500000000
+          }
+        ],
+        "CPUWork": [
+          {
+            "time": 4,
+            "intensity": 25
+          },
+          {
+            "time": 4,
+            "intensity": 50
+          },
+          {
+            "time": 4,
+            "intensity": 75
+          },
+          {
+            "time": 4,
+            "intensity": 50
+          }
+        ],
         "inputFiles": [
           "input1.txt"
         ],
         "outputFiles": [
           "output1.txt"
+        ],
+        "I/Ospecifcs": [
+          {
+            "time": 0,
+            "size": 500,
+            "rdbdw": 23,
+            "wrtbdw":10
+          },
+          {
+            "time": 2,
+            "size": 0,
+            "rdbdw": 23,
+            "wrtbdw":15
+          },
+          {
+            "time": 4,
+            "size": 500,
+            "rdbdw": 20,
+            "wrtbdw":11
+          },
+          {
+            "time": 6,
+            "size": 2000,
+            "rdbdw": 55,
+            "wrtbdw":24
+          },
+          {
+            "time": 8,
+            "size": 0,
+            "rdbdw": 23,
+            "wrtbdw":20
+          },
+          {
+            "time": 10,
+            "size": 2000,
+            "rdbdw": 990,
+            "wrtbdw":325
+          }
         ]
       },
       {
         "name": "Simulation B",
-        "memory": 100000000,
+        "memory": [
+          {
+            "time": 4,
+            "size": 50000000
+          },
+          {
+            "time": 4,
+            "size": 100000000
+          },
+          {
+            "time": 4,
+            "size": 500000000
+          },
+          {
+            "time": 4,
+            "size": 200000000
+          }
+        ],
+        "CPUWork": [
+          {
+            "time": 4,
+            "intensity": 30
+          },
+          {
+            "time": 4,
+            "intensity": 40
+          },
+          {
+            "time": 4,
+            "intensity": 70
+          },
+          {
+            "time": 4,
+            "intensity": 60
+          }
+        ],
         "inputFiles": [
           "input2.txt"
         ],
         "outputFiles": [
           "output2.txt"
+        ],
+        "I/Ospecifcs": [
+          {
+            "time": 0,
+            "size": 5000099,
+            "rdbdw": 230,
+            "wrtbdw":100
+          },
+          {
+            "time": 2,
+            "size": 0,
+            "rdbdw": 250,
+            "wrtbdw":222
+          },
+          {
+            "time": 4,
+            "size": 50000999,
+            "rdbdw": 55,
+            "wrtbdw":10
+          },
+          {
+            "time": 6,
+            "size": 0,
+            "rdbdw": 23,
+            "wrtbdw":10
+          },
+          {
+            "time": 8,
+            "size": 50000999,
+            "rdbdw": 23,
+            "wrtbdw":10
+          },
+          {
+            "time": 10,
+            "size": 20000999,
+            "rdbdw": 23,
+            "wrtbdw":10
+          }
         ]
       },
       {
         "name": "Simulation C",
-        "memory": 200000000,
+        "memory": [
+          {
+            "time": 4,
+            "size": 50000000
+          },
+          {
+            "time": 4,
+            "size": 100000000
+          },
+          {
+            "time": 4,
+            "size": 500000000
+          },
+          {
+            "time": 4,
+            "size": 200000000
+          }
+        ],
+        "CPUWork": [
+          {
+            "time": 4,
+            "intensity": 30
+          },
+          {
+            "time": 4,
+            "intensity": 40
+          },
+          {
+            "time": 4,
+            "intensity": 70
+          },
+          {
+            "time": 4,
+            "intensity": 60
+          }
+        ],
         "inputFiles": [
           "input3.txt"
         ],
         "outputFiles": [
           "output3.txt"
+        ],
+        "I/Ospecifcs": [
+          {
+            "time": 0,
+            "size": 50000999,
+            "rdbdw": 555,
+            "wrtbdw":555
+          },
+          {
+            "time": 2,
+            "size": 0,
+            "rdbdw": 23,
+            "wrtbdw":10
+          },
+          {
+            "time": 4,
+            "size": 500000999,
+            "rdbdw": 230,
+            "wrtbdw":100
+          },
+          {
+            "time": 6,
+            "size": 0,
+            "rdbdw": 23,
+            "wrtbdw":10
+          },
+          {
+            "time": 8,
+            "size": 500000999,
+            "rdbdw": 230,
+            "wrtbdw":200
+          },
+          {
+            "time": 10,
+            "size": 0,
+            "rdbdw": 23,
+            "wrtbdw":10
+          }
         ]
       }
     ]
