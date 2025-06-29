@@ -38,7 +38,7 @@ void CPUTask::workerthread(int Duration) {
     while (std::chrono::high_resolution_clock::now() < end) {
         volatile double dummy = 0;
         for (int i = 0; i < 10000; ++i) {
-            dummy += std::sin(i);
+            dummy += std::sin(i)+cos(i)+std::sqrt(i);
         }
     }
 }

@@ -82,7 +82,7 @@ void IOTasks::excute() {
                         << (sampletime.count() + elapsedtime) << ","
                         << (readBandwidthController.getCurrentBandwidth() / 1024) << ","
                         << (writeBandwidthController.getCurrentBandwidth() / 1024) << "\n";
-                samplerate = samplerate + 0.5;
+                samplerate = samplerate + 0.25;
             }
         }
 
