@@ -6,89 +6,101 @@
         "memory": [
           {
             "time": 4,
-            "size": 10000000000
-          },
-          {
-            "time": 7,
-            "size": 5500000099
+            "size": 10000000000,
+            "linear": true
           },
           {
             "time": 4,
-            "size": 4000000000
+            "size": 5500000099,
+            "linear": false
           },
           {
             "time": 4,
-            "size": 500000000
+            "size": 4000000000,
+            "linear": true
           },
           {
             "time": 4,
-            "size": 3500000099
+            "size": 500000000,
+            "linear": false
           },
           {
             "time": 4,
-            "size": 2500000000
+            "size": 3500000099,
+            "linear": false
+          },
+          {
+            "time": 4,
+            "size": 2500000000,
+            "linear": false
           }
         ],
         "CPUWork": [
           {
             "time": 4,
-            "intensity": 25
+            "intensity": 25,
+            "cycles": true
           },
           {
             "time": 4,
-            "intensity": 50
+            "intensity": 50,
+            "cycles": false
           },
           {
             "time": 4,
-            "intensity": 75
+            "intensity": 75,
+            "cycles": false
           },
           {
             "time": 4,
-            "intensity": 50
+            "intensity": 50,
+            "cycles": true
           }
         ],
         "inputFiles": [
-          "input1.txt"
+          "input1.txt",
+          "input2.txt"
         ],
         "outputFiles": [
-          "output1.txt"
+          "output1.txt",
+          "output3.txt"
         ],
         "I/Ospecifcs": [
           {
             "time": 0,
-            "size": 500,
-            "rdbdw": 23,
-            "wrtbdw":10
+            "size_limit":500,
+            "rdTR": [23,50],
+            "wrtTR": [10,0]
           },
           {
             "time": 2,
-            "size": 0,
-            "rdbdw": 23,
-            "wrtbdw":15
+            "size_limit": 0,
+            "rdTR": 23,
+            "wrtTR": 15
           },
           {
             "time": 4,
-            "size": 500,
-            "rdbdw": 20,
-            "wrtbdw":11
+            "size_limit": 500,
+            "rdTR": 20,
+            "wrtTR": 11
           },
           {
             "time": 6,
-            "size": 2000,
-            "rdbdw": 55,
-            "wrtbdw":24
+            "size_limit": 2000,
+            "rdTR": 55,
+            "wrtTR": 24
           },
           {
             "time": 8,
-            "size": 0,
-            "rdbdw": 23,
-            "wrtbdw":20
+            "size_limit": 0,
+            "rdTR": 23,
+            "wrtTR": 0
           },
           {
             "time": 10,
-            "size": 2000,
-            "rdbdw": 990,
-            "wrtbdw":325
+            "size_limit": 2000,
+            "rdTR": 990,
+            "wrtTR": 325
           }
         ]
       },
@@ -97,37 +109,45 @@
         "memory": [
           {
             "time": 4,
-            "size": 50000000
+            "size": 50000000,
+            "linear": false
           },
           {
             "time": 4,
-            "size": 100000000
+            "size": 100000000,
+            "linear": false
           },
           {
             "time": 4,
-            "size": 500000000
+            "size": 500000000,
+            "linear": false
           },
           {
             "time": 4,
-            "size": 200000000
+            "size": 200000000,
+            "linear": true
           }
         ],
         "CPUWork": [
           {
             "time": 4,
-            "intensity": 30
+            "intensity": 30,
+            "cycles": false
           },
           {
             "time": 4,
-            "intensity": 40
+            "intensity": 40,
+            "cycles": true
           },
           {
             "time": 4,
-            "intensity": 70
+            "intensity": 70,
+            "cycles": true
           },
           {
             "time": 4,
-            "intensity": 60
+            "intensity": 60,
+            "cycles": true
           }
         ],
         "inputFiles": [
@@ -139,39 +159,39 @@
         "I/Ospecifcs": [
           {
             "time": 0,
-            "size": 5000099,
-            "rdbdw": 230,
-            "wrtbdw":100
+            "size_limit": 5000099,
+            "rdTR": 230,
+            "wrtTR": 100
           },
           {
             "time": 2,
-            "size": 0,
-            "rdbdw": 250,
-            "wrtbdw":222
+            "size_limit": 0,
+            "rdTR": 250,
+            "wrtTR": 222
           },
           {
             "time": 4,
-            "size": 50000999,
-            "rdbdw": 55,
-            "wrtbdw":10
+            "size_limit": 50000999,
+            "rdTR": 55,
+            "wrtTR": 10
           },
           {
             "time": 6,
-            "size": 0,
-            "rdbdw": 23,
-            "wrtbdw":10
+            "size_limit": 0,
+            "rdTR": 23,
+            "wrtTR": 10
           },
           {
             "time": 8,
-            "size": 50000999,
-            "rdbdw": 23,
-            "wrtbdw":10
+            "size_limit": 50000999,
+            "rdTR": 23,
+            "wrtTR": 10
           },
           {
             "time": 10,
-            "size": 20000999,
-            "rdbdw": 23,
-            "wrtbdw":10
+            "size_limit": 20000999,
+            "rdTR": 23,
+            "wrtTR": 10
           }
         ]
       },
@@ -180,37 +200,45 @@
         "memory": [
           {
             "time": 4,
-            "size": 50000000
+            "size": 50000000,
+            "linear": true
           },
           {
             "time": 4,
-            "size": 100000000
+            "size": 100000000,
+            "linear": true
           },
           {
             "time": 4,
-            "size": 500000000
+            "size": 500000000,
+            "linear": true
           },
           {
             "time": 4,
-            "size": 200000000
+            "size": 200000000,
+            "linear": true
           }
         ],
         "CPUWork": [
           {
             "time": 4,
-            "intensity": 30
+            "intensity": 30,
+            "cycles": true
           },
           {
             "time": 4,
-            "intensity": 40
+            "intensity": 40,
+            "cycles": true
           },
           {
             "time": 4,
-            "intensity": 70
+            "intensity": 70,
+            "cycles": true
           },
           {
             "time": 4,
-            "intensity": 60
+            "intensity": 60,
+            "cycles": true
           }
         ],
         "inputFiles": [
@@ -222,39 +250,39 @@
         "I/Ospecifcs": [
           {
             "time": 0,
-            "size": 50000999,
-            "rdbdw": 555,
-            "wrtbdw":555
+            "size_limit": 50000999,
+            "rdTR": 555,
+            "wrtTR": 555
           },
           {
             "time": 2,
-            "size": 0,
-            "rdbdw": 23,
-            "wrtbdw":10
+            "size_limit": 0,
+            "rdTR": 23,
+            "wrtTR": 10
           },
           {
             "time": 4,
-            "size": 500000999,
-            "rdbdw": 230,
-            "wrtbdw":100
+            "size_limit": 500000999,
+            "rdTR": 230,
+            "wrtTR": 100
           },
           {
             "time": 6,
-            "size": 0,
-            "rdbdw": 23,
-            "wrtbdw":10
+            "size_limit": 0,
+            "rdTR": 23,
+            "wrtTR": 10
           },
           {
             "time": 8,
-            "size": 500000999,
-            "rdbdw": 230,
-            "wrtbdw":200
+            "size_limit": 500000999,
+            "rdTR": 230,
+            "wrtTR": 200
           },
           {
             "time": 10,
-            "size": 0,
-            "rdbdw": 23,
-            "wrtbdw":10
+            "size_limit": 0,
+            "rdTR": 23,
+            "wrtTR": 10
           }
         ]
       }

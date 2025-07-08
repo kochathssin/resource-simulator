@@ -6,42 +6,40 @@
 #define IOTASKS_H
 
 #include <string>
+#include <vector>
 #include <bits/chrono.h>
-
-#include "BandwidthController.h"
+#include "TransferRateController.h"
 
 class IOTasks {
 public:
     std::string name;
-    std::string inputFile;
-    std::string outputFile;
+    std::vector<std::string> inputFiles;
+    std::vector<std::string> outputFiles;
     size_t size;
     int time;
     bool finished;
     double elapsedtime;
     size_t wcontentlen = 0;
     size_t rcontentlen = 0;
+    std::vector<size_t> readTR;
+    std::vector<size_t> writeTR;
+    TransferRateController readingController;
+    TransferRateController writingController;
 
-    BandwidthController readBandwidthController;
-    BandwidthController writeBandwidthController;
+    IOTasks(std::string name, size_t size, int time, std::vector<std::string> inputFiles,
+            std::vector<std::string> outputFiles, std::vector<size_t> readTR, std::vector<size_t> writeTR);
 
-    IOTasks(std::string name,size_t size,int time, std::string inputFile, std::string outputFile, size_t readBandwith, size_t writeBandwith);
-    //~IOTasks();
     void excute();
+
     double getElapsedTime();
 
-    void setReadBandwith(size_t readBandwith);
-    void setWriteBandwith(size_t writeBandwith);
+    TransferRateController &getReadBandwidthController();
 
-
-    BandwidthController& getReadBandwidthController();
-    BandwidthController& getWriteBandwidthController();
+    TransferRateController &getWriteBandwidthController();
 
     std::string getName();
-
-
+    void logProgress(std::chrono::time_point<std::chrono::system_clock> start, std::ofstream &logFile, double &samplerate);
 };
-
 
 
 #endif //IOTASKS_H

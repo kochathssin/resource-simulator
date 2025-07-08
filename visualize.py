@@ -16,26 +16,25 @@ def read_and_plot_csv(filename='Simulation AIO.csv'):
         # Create a new figure window with 4 subplots
         fig, axes = plt.subplots(2, 2, figsize=(12, 8))
 
-        # Plot 1:
+        # Plot 1: BytesRead Over Time
         if 'Time(s)' in df.columns and 'BytesRead' in df.columns:
             axes[0, 0].plot(df['Time(s)'], df['BytesRead'], 'm-', linewidth=1)
             axes[0, 0].set_title('BytesRead Over Time')
             axes[0, 0].set_xlabel('time in s')
-            axes[0, 0].set_ylabel('BytesRead')
+            axes[0, 0].set_ylabel('KilobytesRead')
             axes[0, 0].grid(True, alpha=0.3)
             axes[0, 0].tick_params(axis='x', rotation=0)
 
-        # Plot 2:
+        # Plot 2: BytesWritten Over Time
         if 'Time(s)' in df.columns and 'BytesWritten' in df.columns:
             axes[0, 1].plot(df['Time(s)'], df['BytesWritten'], 'b-', linewidth=1)
             axes[0, 1].set_title('BytesWritten Over Time')
             axes[0, 1].set_xlabel('time in s')
-            axes[0, 1].set_ylabel('BytesWritten')
+            axes[0, 1].set_ylabel('KilobytesWritten')
             axes[0, 1].grid(True, alpha=0.3)
             axes[0, 1].tick_params(axis='x', rotation=0)
 
-
-        # Plot 3:
+        # Plot 3: ReadBandwidth(KB/s) Over Time
         if 'Time(s)' in df.columns and 'ReadBandwidth(KB/s)' in df.columns:
             axes[1, 0].plot(df['Time(s)'], df['ReadBandwidth(KB/s)'], 'm-', linewidth=1)
             axes[1, 0].set_title('ReadBandwidth(KB/s) Over Time')
@@ -44,7 +43,7 @@ def read_and_plot_csv(filename='Simulation AIO.csv'):
             axes[1, 0].grid(True, alpha=0.3)
             axes[1, 0].tick_params(axis='x', rotation=0)
 
-        # Plot 4:
+        # Plot 4: WriteBandwidth(KB/s) Over Time
         if 'Time(s)' in df.columns and 'WriteBandwidth(KB/s)' in df.columns:
             axes[1, 1].plot(df['Time(s)'], df['WriteBandwidth(KB/s)'], 'b-', linewidth=1)
             axes[1, 1].set_title('WriteBandwidth(KB/s) Over Time')
@@ -53,17 +52,17 @@ def read_and_plot_csv(filename='Simulation AIO.csv'):
             axes[1, 1].grid(True, alpha=0.3)
             axes[1, 1].tick_params(axis='x', rotation=0)
 
-
         plt.tight_layout()
         plt.show()
 
     except FileNotFoundError:
-        print(f"Error: File '{filename}' not found!")
+        print("Error: File '{filename}' not found!")
         print("Creating a sample CSV file for you...")
-        #create_sample_csv()
-        print("Now run the function again to plot the sample data.")
+        # create_sample_csv()
     except Exception as e:
         print(f"Error reading or plotting data: {e}")
+
+
 def correct_byte_drops(df):
     """Correct sudden drops in byte counters by adding offsets"""
     df_corrected = df.copy()
@@ -74,7 +73,6 @@ def correct_byte_drops(df):
     if 'BytesWritten' in df_corrected.columns:
         df_corrected['BytesWrittenDiff'] = df_corrected['BytesWritten'].diff()
 
-
     bytes_read_offset = 0
     bytes_written_offset = 0
 
@@ -82,14 +80,13 @@ def correct_byte_drops(df):
         # Check for sudden drops in BytesRead
         if 'BytesReadDiff' in df_corrected.columns:
             if df_corrected.iloc[i]['BytesReadDiff'] < 0:
-                bytes_read_offset = df_corrected.iloc[i-1]['BytesRead']
-                print(f"Detected BytesRead drop at time {df_corrected.iloc[i]['Time(s)']:.2f}s, adding offset: {bytes_read_offset}")
+                bytes_read_offset = df_corrected.iloc[i - 1]['BytesRead']
+
 
         # Check for sudden drops in BytesWritten
         if 'BytesWrittenDiff' in df_corrected.columns:
             if df_corrected.iloc[i]['BytesWrittenDiff'] < 0:
-                bytes_written_offset = df_corrected.iloc[i-1]['BytesWritten']
-                print(f"Detected BytesWritten drop at time {df_corrected.iloc[i]['Time(s)']:.2f}s, adding offset: {bytes_written_offset}")
+                bytes_written_offset = df_corrected.iloc[i - 1]['BytesWritten']
 
         # Add offsets
         if 'BytesRead' in df_corrected.columns:
@@ -102,6 +99,7 @@ def correct_byte_drops(df):
     df_corrected = df_corrected.drop(columns=[col for col in cols_to_drop if col in df_corrected.columns])
 
     return df_corrected
+
 
 if __name__ == "__main__":
     read_and_plot_csv('Simulation AIO.csv')
