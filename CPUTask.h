@@ -12,14 +12,13 @@
 class CPUTask {
 public:
     double targetCpuPercent;
-    int Duration;
+    int duration;
     bool cycles;
-    CPUTask(double targetCpuPercent, int Duration, bool cycles);
-    void Run();
+    CPUTask(double targetCpuPercent, int duration, bool cycles);
+    void run();
 private:
     std::vector<std::thread> workers;
-    void workerthread(int Duration);
-    double GetMaxFlops();
+    void workerthread(int duration);
     int getSystemCPUCount();
 };
 

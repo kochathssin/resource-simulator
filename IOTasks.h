@@ -15,7 +15,6 @@ public:
     std::string name;
     std::vector<std::string> inputFiles;
     std::vector<std::string> outputFiles;
-    size_t size;
     int time;
     bool finished;
     double elapsedtime;
@@ -26,7 +25,7 @@ public:
     TransferRateController readingController;
     TransferRateController writingController;
 
-    IOTasks(std::string name, size_t size, int time, std::vector<std::string> inputFiles,
+    IOTasks(std::string name, int time, std::vector<std::string> inputFiles,
             std::vector<std::string> outputFiles, std::vector<size_t> readTR, std::vector<size_t> writeTR);
 
     void excute();

@@ -49,7 +49,6 @@ int main() {
             //if (task.contains("I/Ospecifcs") && !task["I/Ospecifcs"].empty()) {
             //taskThreads.emplace_back([&task, taskname, inputFile, outputFile]() {
             for (int i = 0; i < task["I/Ospecifcs"].size(); i++) {
-                size_t memorySize = task["I/Ospecifcs"][i]["size_limit"];
                 int time = task["I/Ospecifcs"][i]["time"];
                 const auto &rdTR = task["I/Ospecifcs"][i]["rdTR"];
                 const auto &wrtTR = task["I/Ospecifcs"][i]["wrtTR"];
@@ -65,20 +64,17 @@ int main() {
                 } else {
                     writeTR.push_back(wrtTR);
                 }
-                if (time > 2 || time == 0) time = time - (i - 1) * 2;
-                IOTasks IOSim(taskname, memorySize, time, inputFiles, outputFiles, readTR, writeTR);
+                IOTasks IOSim(taskname, time, inputFiles, outputFiles, readTR, writeTR);
                 IOSim.excute();
                 readTR.clear();
-                //readTR.shrink_to_fit();
                 writeTR.clear();
-                //writeTR.shrink_to_fit();
             }
             for (std::string file: outputFiles) {
                 std::ofstream clean(file, std::ios::trunc);
                 clean.close();
             }
             // });
-            //}
+            //}*/
 
             // RAM Thread
              //if (task.contains("memory") && !task["memory"].empty()) {
@@ -92,15 +88,15 @@ int main() {
                          size_t memorySize = task["memory"][i]["size"];
                          int time = task["memory"][i]["time"];
                          bool linear = task["memory"][i]["linear"];
-                         if (time > 4 || time == 0) {
-                             time = time - (i - 1) * 4;
-                         }
+                         //if (time > 4 || time == 0) {
+                             //time = time - (i - 1) * 4;
+                         //}
                          std::chrono::duration<double> startallocationtime;
                          startallocationtime = std::chrono::high_resolution_clock::now() - start;
                          memManager.writeToFile(filing, memManager.getCurrentTotalSize(), startallocationtime.count());
-                         memManager.logMemoryOperation(taskname, memorySize);
+                         memManager.logMemoryOperation(taskname, memorySize*1024*1024);
                          memManager.setLinear(linear);
-                         memManager.excuteAllocation(memorySize);
+                         memManager.excuteAllocation(memorySize*1024*1024);
                          std::chrono::duration<double> elapsedtime;
                          elapsedtime = std::chrono::high_resolution_clock::now() - start;
                          auto allocationtime = elapsedtime - startallocationtime;
@@ -108,12 +104,12 @@ int main() {
                          elapsedtime = std::chrono::high_resolution_clock::now() - start;
                          allocationtime = elapsedtime - startallocationtime;
                          std::cout <<"Finished allocation in: " << allocationtime.count() << "seconds\n";
-                         memManager.writeToFile(filing, memorySize, elapsedtime.count());
+                         memManager.writeToFile(filing, memorySize*1024*1024, elapsedtime.count());
                      }
                      filing.close();
                      memManager.cleanup();
                 // });
-             //}
+             //}*/
 
 
                         // CPU Operations Thread
@@ -126,7 +122,7 @@ int main() {
                                     //if (time > 4 || time == 0) time = time - (i-1)*4;
                                     std::cout << "Running CPU Task with "+ std::to_string(CPUpercent) + "Percent intensity for "+std::to_string(time)+"s.\n";
                                     CPUTask task(CPUpercent, time, cycles);
-                                    task.Run();
+                                    task.run();
                                 }
                             //});
                        // }

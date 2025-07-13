@@ -64,7 +64,7 @@ void MemoryAllocator::expandMemoryBlocks(size_t targetSize) {
         blockSizes.push_back(lastBlockSize);
         currentTotalSize += lastBlockSize;
         while (currentTotalSize < final_new_size ) {
-            if (linear) waitForTime((1000*time)/110);
+            if (linear) waitForTime(10);
             char* newBlock = new char[newBlockSize];
             memset(newBlock, 0, newBlockSize);
             memoryBlocks.push_back(newBlock);
@@ -85,7 +85,7 @@ void MemoryAllocator::freeMemoryBlocks(size_t targetSize) {
 
         if (lastBlockSize <= memoryToFree) {
             // Remove entire block
-            if (linear) waitForTime((1000*time)/110);
+            if (linear) waitForTime(10);
             delete[] memoryBlocks.back();
             memoryBlocks.pop_back();
             blockSizes.pop_back();
@@ -93,7 +93,7 @@ void MemoryAllocator::freeMemoryBlocks(size_t targetSize) {
             memoryToFree -= lastBlockSize;
         } else {
             // Resize the last block
-            if (linear) waitForTime((1000*time)/110);
+            if (linear) waitForTime(10);
             size_t newBlockSize = lastBlockSize - memoryToFree;
             delete[] memoryBlocks.back();
             memoryBlocks.pop_back();

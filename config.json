@@ -5,55 +5,65 @@
         "name": "Simulation A",
         "memory": [
           {
-            "time": 4,
-            "size": 10000000000,
+            "time": 0.5,
+            "size": 5000,
+            "linear": false
+          },
+          {
+            "time": 3,
+            "size": 10000,
+            "linear": false
+          },
+          {
+            "time": 3,
+            "size": 2000,
+            "linear": false
+          },
+          {
+            "time": 0.4,
+            "size": 350,
             "linear": true
           },
           {
-            "time": 4,
-            "size": 5500000099,
-            "linear": false
-          },
-          {
-            "time": 4,
-            "size": 4000000000,
+            "time": 3,
+            "size": 2500,
             "linear": true
           },
           {
-            "time": 4,
-            "size": 500000000,
-            "linear": false
-          },
-          {
-            "time": 4,
-            "size": 3500000099,
-            "linear": false
-          },
-          {
-            "time": 4,
-            "size": 2500000000,
-            "linear": false
+            "time": 0.5,
+            "size": 6000,
+            "linear": true
           }
         ],
         "CPUWork": [
           {
-            "time": 4,
+            "time": 3,
             "intensity": 25,
-            "cycles": true
+            "cycles": false
           },
           {
-            "time": 4,
+            "time": 3,
             "intensity": 50,
             "cycles": false
           },
           {
-            "time": 4,
+            "time": 3,
             "intensity": 75,
             "cycles": false
           },
           {
-            "time": 4,
-            "intensity": 50,
+            "time": 5,
+            "intensity": 15,
+            "cycles": true
+          },
+          {
+            "time": 3,
+            "intensity": 20,
+            "cycles": true
+          },
+          {
+            "time": 3,
+            "intensity": 60,
             "cycles": true
           }
         ],
@@ -67,40 +77,39 @@
         ],
         "I/Ospecifcs": [
           {
-            "time": 0,
-            "size_limit":500,
-            "rdTR": [23,50],
-            "wrtTR": [10,0]
-          },
-          {
             "time": 2,
-            "size_limit": 0,
-            "rdTR": 23,
-            "wrtTR": 15
+            "rdTR": 230,
+            "wrtTR": [200,109]
           },
           {
-            "time": 4,
-            "size_limit": 500,
-            "rdTR": 20,
-            "wrtTR": 11
-          },
-          {
-            "time": 6,
-            "size_limit": 2000,
+            "time": 3,
             "rdTR": 55,
             "wrtTR": 24
           },
           {
-            "time": 8,
-            "size_limit": 0,
-            "rdTR": 23,
-            "wrtTR": 0
+            "time": 3,
+            "rdTR": 500,
+            "wrtTR": 500
           },
           {
-            "time": 10,
-            "size_limit": 2000,
-            "rdTR": 990,
-            "wrtTR": 325
+            "time": 2,
+            "rdTR": 550,
+            "wrtTR": 540
+          },
+          {
+            "time": 1,
+            "rdTR": 300,
+            "wrtTR": 350
+          },
+          {
+            "time": 2,
+            "rdTR": 400,
+            "wrtTR": 130
+          },
+          {
+            "time": 2,
+            "rdTR": 10,
+            "wrtTR": 5
           }
         ]
       },
@@ -109,44 +118,44 @@
         "memory": [
           {
             "time": 4,
-            "size": 50000000,
+            "size": 500,
             "linear": false
           },
           {
             "time": 4,
-            "size": 100000000,
+            "size": 1000,
             "linear": false
           },
           {
             "time": 4,
-            "size": 500000000,
+            "size": 5000,
             "linear": false
           },
           {
             "time": 4,
-            "size": 200000000,
+            "size": 200,
             "linear": true
           }
         ],
         "CPUWork": [
           {
             "time": 4,
-            "intensity": 30,
+            "intensity": 0,
             "cycles": false
           },
           {
             "time": 4,
-            "intensity": 40,
+            "intensity": 0,
             "cycles": true
           },
           {
             "time": 4,
-            "intensity": 70,
+            "intensity": 0,
             "cycles": true
           },
           {
             "time": 4,
-            "intensity": 60,
+            "intensity": 0,
             "cycles": true
           }
         ],
@@ -158,40 +167,34 @@
         ],
         "I/Ospecifcs": [
           {
-            "time": 0,
-            "size_limit": 5000099,
+            "time": 2,
             "rdTR": 230,
             "wrtTR": 100
           },
           {
             "time": 2,
-            "size_limit": 0,
             "rdTR": 250,
             "wrtTR": 222
           },
           {
-            "time": 4,
-            "size_limit": 50000999,
+            "time": 2,
             "rdTR": 55,
             "wrtTR": 10
           },
           {
-            "time": 6,
-            "size_limit": 0,
+            "time": 2,
             "rdTR": 23,
             "wrtTR": 10
           },
           {
-            "time": 8,
-            "size_limit": 50000999,
-            "rdTR": 23,
-            "wrtTR": 10
+            "time": 2,
+            "rdTR": 231,
+            "wrtTR": 101
           },
           {
-            "time": 10,
-            "size_limit": 20000999,
-            "rdTR": 23,
-            "wrtTR": 10
+            "time": 2,
+            "rdTR": 500,
+            "wrtTR": 500
           }
         ]
       },
@@ -200,22 +203,22 @@
         "memory": [
           {
             "time": 4,
-            "size": 50000000,
+            "size": 500,
             "linear": true
           },
           {
             "time": 4,
-            "size": 100000000,
+            "size": 1000,
             "linear": true
           },
           {
             "time": 4,
-            "size": 500000000,
+            "size": 5000,
             "linear": true
           },
           {
             "time": 4,
-            "size": 200000000,
+            "size": 200,
             "linear": true
           }
         ],
@@ -249,40 +252,34 @@
         ],
         "I/Ospecifcs": [
           {
-            "time": 0,
-            "size_limit": 50000999,
-            "rdTR": 555,
-            "wrtTR": 555
+            "time": 2,
+            "rdTR": 0,
+            "wrtTR": 0
           },
           {
             "time": 2,
-            "size_limit": 0,
-            "rdTR": 23,
-            "wrtTR": 10
+            "rdTR": 0,
+            "wrtTR": 0
           },
           {
-            "time": 4,
-            "size_limit": 500000999,
-            "rdTR": 230,
-            "wrtTR": 100
+            "time": 2,
+            "rdTR": 30,
+            "wrtTR": 90
           },
           {
-            "time": 6,
-            "size_limit": 0,
-            "rdTR": 23,
-            "wrtTR": 10
+            "time": 2,
+            "rdTR": 235,
+            "wrtTR": 190
           },
           {
-            "time": 8,
-            "size_limit": 500000999,
-            "rdTR": 230,
-            "wrtTR": 200
+            "time": 2,
+            "rdTR": 0,
+            "wrtTR": 0
           },
           {
-            "time": 10,
-            "size_limit": 0,
-            "rdTR": 23,
-            "wrtTR": 10
+            "time": 2,
+            "rdTR": 0,
+            "wrtTR": 0
           }
         ]
       }
