@@ -5,7 +5,17 @@
         "name": "Simulation A",
         "memory": [
           {
-            "time": 0.5,
+            "time": 3,
+            "size": 10000,
+            "linear": false
+          },
+          {
+            "time": 3,
+            "size": 0,
+            "linear": false
+          },
+          {
+            "time": 3,
             "size": 5000,
             "linear": false
           },
@@ -20,7 +30,7 @@
             "linear": false
           },
           {
-            "time": 0.4,
+            "time": 3,
             "size": 350,
             "linear": true
           },
@@ -30,7 +40,7 @@
             "linear": true
           },
           {
-            "time": 0.5,
+            "time": 3,
             "size": 6000,
             "linear": true
           }

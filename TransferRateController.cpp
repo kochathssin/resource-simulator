@@ -4,7 +4,7 @@
 
 #include "TransferRateController.h"
 
-//
+
 TransferRateController::TransferRateController() : currentBandwidth(1024), bytesTransferred(0) {
     startTime = std::chrono::high_resolution_clock::now();
     lastUpdate = startTime;
