@@ -1,0 +1,8 @@
+# ninja log v6
+47	569	7755225218480748	CMakeFiles/projektseminar_kom.dir/TransferRateController.cpp.obj	5218b9b4c4511036
+32	1481	7755225218331263	CMakeFiles/projektseminar_kom.dir/MemoryAllocator.cpp.obj	6698dffeeb090326
+14	1851	7755225218153598	CMakeFiles/projektseminar_kom.dir/IOTasks.cpp.obj	aba0000041d23d60
+23	5251	7755225218234987	CMakeFiles/projektseminar_kom.dir/CPUTask.cpp.obj	401b5a309bc9e2b8
+27	6778	7755277570642071	CMakeFiles/projektseminar_kom.dir/main.cpp.obj	5b28cd68573d14d7
+72	7336	7755225218730832	CMakeFiles/projektseminar_kom.dir/JsonParsers.cpp.obj	d66e8eaaf89611ef
+6779	8399	7755277638161390	projektseminar_kom.exe	487ffafa888da4e1

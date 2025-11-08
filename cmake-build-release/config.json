@@ -1,0 +1,290 @@
+{
+  "workflows": {
+    "tasks": [
+      {
+        "name": "Simulation A",
+        "memory": [
+          {
+            "time": 3,
+            "size": 5000,
+            "linear": false
+          },
+          {
+            "time": 3,
+            "size": 10000,
+            "linear": false
+          },
+          {
+            "time": 3,
+            "size": 2000,
+            "linear": false
+          },
+          {
+            "time": 3,
+            "size": 350,
+            "linear": true
+          },
+          {
+            "time": 3,
+            "size": 2500,
+            "linear": true
+          },
+          {
+            "time": 3,
+            "size": 6000,
+            "linear": true
+          }
+        ],
+        "CPUWork": [
+          {
+            "time": 3,
+            "intensity": 25,
+            "cycles": false
+          },
+          {
+            "time": 3,
+            "intensity": 50,
+            "cycles": false
+          },
+          {
+            "time": 3,
+            "intensity": 75,
+            "cycles": false
+          },
+          {
+            "time": 5,
+            "intensity": 15,
+            "cycles": true
+          },
+          {
+            "time": 3,
+            "intensity": 20,
+            "cycles": true
+          },
+          {
+            "time": 3,
+            "intensity": 60,
+            "cycles": true
+          }
+        ],
+        "inputFiles": [
+          "input1.txt",
+          "input2.txt"
+        ],
+        "outputFiles": [
+          "output1.txt",
+          "output3.txt"
+        ],
+        "I/Ospecifcs": [
+          {
+            "time": 2,
+            "rdTR": 230,
+            "wrtTR": 150
+          },
+          {
+            "time": 3,
+            "rdTR": 55,
+            "wrtTR": 24
+          },
+          {
+            "time": 3,
+            "rdTR": 500,
+            "wrtTR": 500
+          },
+          {
+            "time": 2,
+            "rdTR": 550,
+            "wrtTR": 540
+          },
+          {
+            "time": 1,
+            "rdTR": 300,
+            "wrtTR": 350
+          },
+          {
+            "time": 2,
+            "rdTR": 400,
+            "wrtTR": 130
+          },
+          {
+            "time": 2,
+            "rdTR": 10,
+            "wrtTR": 5
+          }
+        ]
+      },
+      {
+        "name": "Simulation B",
+        "memory": [
+          {
+            "time": 4,
+            "size": 500,
+            "linear": false
+          },
+          {
+            "time": 4,
+            "size": 1000,
+            "linear": false
+          },
+          {
+            "time": 4,
+            "size": 5000,
+            "linear": false
+          },
+          {
+            "time": 4,
+            "size": 200,
+            "linear": true
+          }
+        ],
+        "CPUWork": [
+          {
+            "time": 4,
+            "intensity": 80,
+            "cycles": false
+          },
+          {
+            "time": 4,
+            "intensity": 20,
+            "cycles": true
+          },
+          {
+            "time": 4,
+            "intensity": 70,
+            "cycles": true
+          },
+          {
+            "time": 4,
+            "intensity": 50,
+            "cycles": true
+          }
+        ],
+        "inputFiles": [
+          "input2.txt"
+        ],
+        "outputFiles": [
+          "output2.txt"
+        ],
+        "I/Ospecifcs": [
+          {
+            "time": 2,
+            "rdTR": 230,
+            "wrtTR": 100
+          },
+          {
+            "time": 2,
+            "rdTR": 250,
+            "wrtTR": 222
+          },
+          {
+            "time": 2,
+            "rdTR": 55,
+            "wrtTR": 10
+          },
+          {
+            "time": 2,
+            "rdTR": 23,
+            "wrtTR": 10
+          },
+          {
+            "time": 2,
+            "rdTR": 231,
+            "wrtTR": 101
+          },
+          {
+            "time": 2,
+            "rdTR": 500,
+            "wrtTR": 500
+          }
+        ]
+      },
+      {
+        "name": "Simulation C",
+        "memory": [
+          {
+            "time": 4,
+            "size": 500,
+            "linear": true
+          },
+          {
+            "time": 4,
+            "size": 1000,
+            "linear": true
+          },
+          {
+            "time": 4,
+            "size": 5000,
+            "linear": true
+          },
+          {
+            "time": 4,
+            "size": 200,
+            "linear": true
+          }
+        ],
+        "CPUWork": [
+          {
+            "time": 4,
+            "intensity": 30,
+            "cycles": true
+          },
+          {
+            "time": 4,
+            "intensity": 40,
+            "cycles": false
+          },
+          {
+            "time": 4,
+            "intensity": 70,
+            "cycles": true
+          },
+          {
+            "time": 4,
+            "intensity": 60,
+            "cycles": true
+          }
+        ],
+        "inputFiles": [
+          "input3.txt",
+          "input1.txt",
+          "input2.txt"
+        ],
+        "outputFiles": [
+          "output3.txt"
+        ],
+        "I/Ospecifcs": [
+          {
+            "time": 2,
+            "rdTR": [50,10],
+            "wrtTR": 30
+          },
+          {
+            "time": 2,
+            "rdTR": [81,54,75],
+            "wrtTR": 94
+          },
+          {
+            "time": 2,
+            "rdTR": 30,
+            "wrtTR": 90
+          },
+          {
+            "time": 2,
+            "rdTR": [235,210,222],
+            "wrtTR": 190
+          },
+          {
+            "time": 2,
+            "rdTR": 400,
+            "wrtTR": 320
+          },
+          {
+            "time": 2,
+            "rdTR": 320,
+            "wrtTR": 400
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CLionExternalBuildManager">
+    <target id="652ee983-41f2-4a3b-9717-722d8739d878" name="Godot debug" defaultType="TOOL">
+      <configuration id="60309c79-dfae-4764-90a0-a6bbde5bcb54" name="Godot debug">
+        <build type="TOOL">
+          <tool actionId="Tool_External Tools_Clean Godot debug" />
+        </build>
+        <clean type="TOOL">
+          <tool actionId="Tool_External Tools_Clean Godot debug" />
+        </clean>
+      </configuration>
+    </target>
+  </component>
+</project>

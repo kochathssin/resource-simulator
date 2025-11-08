@@ -1,0 +1,3 @@
+C:/Users/kocha/CLionProjects/projektseminar-kom/cmake-build-debug/CMakeFiles/projektseminar_kom.dir
+C:/Users/kocha/CLionProjects/projektseminar-kom/cmake-build-debug/CMakeFiles/edit_cache.dir
+C:/Users/kocha/CLionProjects/projektseminar-kom/cmake-build-debug/CMakeFiles/rebuild_cache.dir
