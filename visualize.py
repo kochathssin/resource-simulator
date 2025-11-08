@@ -36,36 +36,36 @@ def read_and_plot_csv(filename='Simulation AIO.csv'):
         # Plot 1: BytesRead Over Time
         if 'Time(s)' in df.columns and 'BytesRead' in df.columns:
             axes[0, 0].plot(df['Time(s)'], df['BytesRead'], 'm-', linewidth=1)
-            axes[0, 0].set_title('BytesRead Over Time')
+            axes[0, 0].set_title('Bytes read over time')
             axes[0, 0].set_xlabel('time in s')
-            axes[0, 0].set_ylabel('BytesRead in MB')
+            axes[0, 0].set_ylabel('Bytes read in MB')
             axes[0, 0].grid(True, alpha=0.3)
             axes[0, 0].tick_params(axis='x', rotation=0)
 
         # Plot 2: BytesWritten Over Time
         if 'Time(s)' in df.columns and 'BytesWritten' in df.columns:
             axes[0, 1].plot(df['Time(s)'], df['BytesWritten'], 'b-', linewidth=1)
-            axes[0, 1].set_title('BytesWritten Over Time')
+            axes[0, 1].set_title('Bytes written over time')
             axes[0, 1].set_xlabel('time in s')
-            axes[0, 1].set_ylabel('BytesWritten in MB')
+            axes[0, 1].set_ylabel('Bytes written in MB')
             axes[0, 1].grid(True, alpha=0.3)
             axes[0, 1].tick_params(axis='x', rotation=0)
 
         # Plot 3: ReadTransferRate(MB/s) Over Time
         if 'Time(s)' in df.columns and 'ReadBandwidth(KB/s)' in df.columns:
             axes[1, 0].plot(df['Time(s)'], df['ReadBandwidth(KB/s)'], 'm-', linewidth=1)
-            axes[1, 0].set_title('ReadTransferRate(MB/s) Over Time')
+            axes[1, 0].set_title('Read transfer rate (MB/s) over time')
             axes[1, 0].set_xlabel('time in s')
-            axes[1, 0].set_ylabel('ReadTransferRate(MB/s)')
+            axes[1, 0].set_ylabel('Read transfer rate (MB/s)')
             axes[1, 0].grid(True, alpha=0.3)
             axes[1, 0].tick_params(axis='x', rotation=0)
 
         # Plot 4: WriteTransferRate(MB/s) Over Time
         if 'Time(s)' in df.columns and 'WriteBandwidth(KB/s)' in df.columns:
             axes[1, 1].plot(df['Time(s)'], df['WriteBandwidth(KB/s)'], 'b-', linewidth=1)
-            axes[1, 1].set_title('WriteTransferRate(MB/s) Over Time')
+            axes[1, 1].set_title('Write Transfer rate (MB/s) over time')
             axes[1, 1].set_xlabel('time in s')
-            axes[1, 1].set_ylabel('WriteTransferRate(MB/s)')
+            axes[1, 1].set_ylabel('Write transfer rate (MB/s)')
             axes[1, 1].grid(True, alpha=0.3)
             axes[1, 1].tick_params(axis='x', rotation=0)
 
@@ -81,7 +81,7 @@ def read_and_plot_csv(filename='Simulation AIO.csv'):
 def correct_byte_drops(df):
     """
     Corrects sudden drops in byte counters by adding offsets
-    Args:
+    Arguments:
         df (pd.DataFrame): DataFrame with BytesRead/BytesWritten columns
     Returns:
         pd.DataFrame: Corrected DataFrame with monotonic byte counters

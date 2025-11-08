@@ -2,18 +2,58 @@
   "workflows": {
     "tasks": [
       {
-        "name": "Simulation A",
+        "name": "Simulation F",
+        "inputFiles": [
+          "input1.txt",
+          "input2.txt"
+        ],
+        "outputFiles": [
+          "output1.txt",
+          "output3.txt"
+        ],
         "memory": [
           {
-            "time": 3,
-            "size": 10000,
+            "time": 10,
+            "size": 350,
+            "linear": true
+          },
+          {
+            "time": 5,
+            "size": 2500,
+            "linear": true
+          },
+          {
+            "time": 0.5,
+            "size": 6000,
             "linear": false
+          }
+        ],
+        "CPUWork": [
+          {
+            "time": 2,
+            "intensity": 10,
+            "cycles": true
           },
           {
             "time": 3,
-            "size": 0,
-            "linear": false
+            "intensity": 50,
+            "cycles": false
           },
+          {
+            "time": 2,
+            "intensity": 70,
+            "cycles": true
+          },
+          {
+            "time": 2,
+            "intensity": 60,
+            "cycles": true
+          }
+        ]
+      },
+      {
+        "name": "Simulation A",
+        "memory": [
           {
             "time": 3,
             "size": 5000,
@@ -89,7 +129,7 @@
           {
             "time": 2,
             "rdTR": 230,
-            "wrtTR": [200,109]
+            "wrtTR": 150
           },
           {
             "time": 3,
@@ -127,50 +167,50 @@
         "name": "Simulation B",
         "memory": [
           {
-            "time": 4,
+            "time": 3,
             "size": 500,
             "linear": false
           },
           {
-            "time": 4,
+            "time": 2,
             "size": 1000,
             "linear": false
           },
           {
-            "time": 4,
+            "time": 2,
             "size": 5000,
             "linear": false
           },
           {
-            "time": 4,
+            "time": 2,
             "size": 200,
             "linear": true
           }
         ],
         "CPUWork": [
           {
-            "time": 4,
-            "intensity": 0,
+            "time": 3,
+            "intensity": 80,
             "cycles": false
           },
           {
-            "time": 4,
-            "intensity": 0,
+            "time": 3,
+            "intensity": 20,
             "cycles": true
           },
           {
-            "time": 4,
-            "intensity": 0,
+            "time": 3,
+            "intensity": 70,
             "cycles": true
           },
           {
-            "time": 4,
-            "intensity": 0,
+            "time": 3,
+            "intensity": 50,
             "cycles": true
           }
         ],
         "inputFiles": [
-          "input2.txt"
+          "input3.txt"
         ],
         "outputFiles": [
           "output2.txt"
@@ -212,44 +252,124 @@
         "name": "Simulation C",
         "memory": [
           {
-            "time": 4,
+            "time": 2,
             "size": 500,
             "linear": true
           },
           {
-            "time": 4,
+            "time": 2,
             "size": 1000,
             "linear": true
           },
           {
-            "time": 4,
+            "time": 2,
             "size": 5000,
             "linear": true
           },
           {
-            "time": 4,
+            "time": 2,
             "size": 200,
             "linear": true
           }
         ],
         "CPUWork": [
           {
-            "time": 4,
+            "time": 2,
             "intensity": 30,
             "cycles": true
           },
           {
-            "time": 4,
+            "time": 2,
             "intensity": 40,
-            "cycles": true
+            "cycles": false
           },
           {
-            "time": 4,
+            "time": 2,
             "intensity": 70,
             "cycles": true
           },
           {
-            "time": 4,
+            "time": 2,
+            "intensity": 60,
+            "cycles": true
+          }
+        ],
+        "inputFiles": [
+          "input3.txt",
+          "input1.txt",
+          "input2.txt"
+        ],
+        "outputFiles": [
+          "output3.txt",
+          "output2.txt"
+        ],
+        "I/Ospecifcs": [
+          {
+            "time": 2,
+            "rdTR": [
+              50,
+              10
+            ],
+            "wrtTR": 30
+          },
+          {
+            "time": 2,
+            "rdTR": [
+              81,
+              54,
+              75
+            ],
+            "wrtTR": 94
+          },
+          {
+            "time": 2,
+            "rdTR": 30,
+            "wrtTR": 90
+          },
+          {
+            "time": 2,
+            "rdTR": [
+              235,
+              210,
+              222
+            ],
+            "wrtTR": [
+              190,
+              120
+            ]
+          },
+          {
+            "time": 2,
+            "rdTR": 400,
+            "wrtTR": 320
+          },
+          {
+            "time": 2,
+            "rdTR": 320,
+            "wrtTR": 400
+          }
+        ]
+      },
+      {
+        "name": "Simulation D",
+        "CPUWork": [
+          {
+            "time": 3,
+            "intensity": 30,
+            "cycles": true
+          },
+          {
+            "time": 3,
+            "intensity": 40,
+            "cycles": false
+          },
+          {
+            "time": 3,
+            "intensity": 70,
+            "cycles": true
+          },
+          {
+            "time": 3,
             "intensity": 60,
             "cycles": true
           }
@@ -258,18 +378,22 @@
           "input3.txt"
         ],
         "outputFiles": [
-          "output3.txt"
+          "output3.txt",
+          "output2.txt"
         ],
         "I/Ospecifcs": [
           {
             "time": 2,
-            "rdTR": 0,
-            "wrtTR": 0
+            "rdTR": [
+              50,
+              10
+            ],
+            "wrtTR": 30
           },
           {
             "time": 2,
-            "rdTR": 0,
-            "wrtTR": 0
+            "rdTR": 81,
+            "wrtTR": 94
           },
           {
             "time": 2,
@@ -279,17 +403,20 @@
           {
             "time": 2,
             "rdTR": 235,
-            "wrtTR": 190
+            "wrtTR": [
+              190,
+              120
+            ]
           },
           {
             "time": 2,
-            "rdTR": 0,
-            "wrtTR": 0
+            "rdTR": 400,
+            "wrtTR": 320
           },
           {
             "time": 2,
-            "rdTR": 0,
-            "wrtTR": 0
+            "rdTR": 320,
+            "wrtTR": 400
           }
         ]
       }

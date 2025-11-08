@@ -112,6 +112,7 @@ int main() {
             }
         }
     }
+
     std::cout << "Simulation Finished.\n";
 
     return 0;
